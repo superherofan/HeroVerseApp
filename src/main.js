@@ -30,13 +30,19 @@ function filteredCharacters() {
 function modelMarkup(character, small = false) {
   const id = character.id;
   const lookClass = currentLook === 'civilian' ? 'civilian' : '';
+  const cape = ['batman','superman','wonderwoman'].includes(id) ? '<div class="cape"></div>' : '';
+  const mask = ['spiderman','batman','captainamerica','blackpanther','flash'].includes(id) ? '<div class="mask"><i></i><i></i></div>' : '';
+  const helmet = ['ironman'].includes(id) ? '<div class="helmet-lines"></div>' : '';
+  const webLines = id === 'spiderman' ? '<div class="web-lines"></div>' : '';
   return `
     <div class="model model-${id} ${lookClass} ${small ? 'model-small' : ''}" style="--hero:${character.color};--accent:${character.accent}">
+      ${cape}
       <div class="halo"></div>
+      ${webLines}
       <div class="torso">
         <div class="chest-emblem">${id === 'batman' ? '◆' : id === 'superman' ? 'S' : id === 'spiderman' ? '✦' : id === 'wonderwoman' ? 'W' : '✹'}</div>
       </div>
-      <div class="head"><div class="hair"></div><div class="face"><i></i><i></i></div></div>
+      <div class="head">${helmet}${mask}<div class="hair"></div><div class="face"><i></i><i></i></div></div>
       <div class="arm arm-left"><div class="hand"></div></div>
       <div class="arm arm-right"><div class="hand"></div></div>
       <div class="leg leg-left"></div>
