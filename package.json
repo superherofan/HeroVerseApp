@@ -1,0 +1,12 @@
+{
+  "name": "hero-universe",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "vite": "^7.2.4"
+  }
+}
